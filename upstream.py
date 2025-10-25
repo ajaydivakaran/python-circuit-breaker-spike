@@ -6,9 +6,12 @@ from pyramid.httpexceptions import HTTPInternalServerError
 
 
 def get_greeting(request):
-    if random.random() < 0.2:
+    tenant = request.params.get("tenant")
+    if tenant == "tenantA":
+        return {"message": "Hello"}
+    if random.random() < 1:
         raise HTTPInternalServerError()
-    return {"message": "Hello, World!"}
+    return {"message": "Hola!"}
 
 if __name__ == "__main__":
    with Configurator() as config:

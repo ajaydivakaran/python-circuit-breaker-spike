@@ -5,6 +5,7 @@ from greeting_gateway import fetch_greeting
 
 @view_config(render="json")
 def hello_world(request):
-    greeting = fetch_greeting()
+    tenant = request.params.get("tenant")
+    greeting = fetch_greeting(tenant)
     return {"message": greeting}
 
